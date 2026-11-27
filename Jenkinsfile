@@ -4,7 +4,7 @@ pipeline {
 
     tools {
         maven 'Maven'
-        jdk 'JDK'
+        jdk 'JDK25'
     }
 	triggers {
         cron('H/5 * * * *')
@@ -64,29 +64,20 @@ pipeline {
                 Jenkins Automation
             """,
             to: 'jupelli.srividya@gmail.com'
+            echo 'Publishing test results'
+            junit allowEmptyResults: true,
+                  testResults: '**/target/surefire-reports/*.xml'
         )
     }
 
     success {
         echo 'Email notification sent for successful build'
+        echo 'CI/CD Pipeline executed successfully!'
     }
 
     failure {
         echo 'Pipeline failed. Email notification will be sent.'
+         echo 'CI/CD Pipeline failed!'
     }
-
-        always {
-            echo 'Publishing test results'
-            junit allowEmptyResults: true,
-                  testResults: '**/target/surefire-reports/*.xml'
-        }
-
-        success {
-            echo 'CI/CD Pipeline executed successfully!'
-        }
-
-        failure {
-            echo 'CI/CD Pipeline failed!'
-        }
     }
 }
