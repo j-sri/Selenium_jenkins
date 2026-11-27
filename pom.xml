@@ -9,9 +9,14 @@
 
   <name>maven-lifecycle-demo</name>
   <url>http://maven.apache.org</url>
-
+	
   <properties>
+   <maven.compiler.source>17</maven.compiler.source>
+   <maven.compiler.target>17</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Default browser if run locally without Jenkins -Dbrowser flag -->
+    <browser>chrome</browser>
+        <headless>false</headless>
   </properties>
 
   <dependencies>
@@ -41,6 +46,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
+                <configuration>
+                    <!-- Forwards Jenkins parameters into your Java test JVM -->
+                    <systemPropertyVariables>
+                        <browser>${browser}</browser>
+                        <headless>${headless}</headless>
+                    </systemPropertyVariables>
+                </configuration>
             </plugin>
             <plugin>
     <groupId>org.apache.maven.plugins</groupId>
@@ -65,7 +77,36 @@
         </execution>
     </executions>
 </plugin>
-        </plugins>
+</plugins>
     </build>
+    <!-- Optional: Browser-specific profiles activated automatically by -Dbrowser=... -->
+    <profiles>
+        <profile>
+            <id>chrome</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+                <property>
+                    <name>browser</name>
+                    <value>chrome</value>
+                </property>
+            </activation>
+            <properties>
+                <browser>chrome</browser>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>firefox</id>
+            <activation>
+                <property>
+                    <name>browser</name>
+                    <value>firefox</value>
+                </property>
+            </activation>
+            <properties>
+                <browser>firefox</browser>
+            </properties>
+        </profile>
+    </profiles>
     
 </project>
