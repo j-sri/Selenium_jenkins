@@ -47,6 +47,9 @@ pipeline {
     // Post-build actions
     post {
     always {
+		 echo 'Publishing test results'
+            junit allowEmptyResults: true,
+                  testResults: '**/target/surefire-reports/*.xml'
         emailext(
             subject: "Jenkins Build: ${currentBuild.currentResult}",
             body: """
@@ -64,10 +67,8 @@ pipeline {
                 Jenkins Automation
             """,
             to: 'jupelli.srividya@gmail.com'
-            echo 'Publishing test results'
-            junit allowEmptyResults: true,
-                  testResults: '**/target/surefire-reports/*.xml'
         )
+        
     }
 
     success {
