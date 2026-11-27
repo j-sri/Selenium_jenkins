@@ -6,9 +6,7 @@ pipeline {
         maven 'Maven'
         jdk 'JDK25'
     }
-	triggers {
-        cron('H/5 * * * *')
-    }
+	
     stages {
 
         // Stage 1: Checkout source code
